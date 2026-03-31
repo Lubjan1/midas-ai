@@ -1,0 +1,16 @@
+{
+  "name": "MIDAS AI — Gold Trading Intelligence",
+  "short_name": "MIDAS AI",
+  "description": "Next-gen AI trading intelligence for XAUUSD powered by Smart Money Concepts",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#030308",
+  "theme_color": "#030308",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚜</text></svg>",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

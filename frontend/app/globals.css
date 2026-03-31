@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap');
+
+@layer base {
+  body {
+    @apply bg-dark-500 text-white antialiased font-body;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(34, 211, 238, 0.15);
+    border-radius: 2px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(34, 211, 238, 0.3);
+  }
+
+  select option {
+    background: #161625;
+    color: white;
+  }
+}
+
+@layer utilities {
+  .text-gold-gradient {
+    background: linear-gradient(135deg, #ffe066 0%, #ffd700 30%, #d4a017 60%, #b8860b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-cyan-gradient {
+    background: linear-gradient(135deg, #67e8f9 0%, #22d3ee 50%, #06b6d4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .border-glow-gold {
+    box-shadow: 0 0 10px rgba(212, 160, 23, 0.15), inset 0 0 10px rgba(212, 160, 23, 0.05);
+  }
+
+  .border-glow-cyan {
+    box-shadow: 0 0 10px rgba(34, 211, 238, 0.15), inset 0 0 10px rgba(34, 211, 238, 0.05);
+  }
+
+  .glass {
+    background: rgba(11, 11, 20, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .glass-light {
+    background: rgba(22, 22, 37, 0.5);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .holo-border {
+    border: 1px solid transparent;
+    background-image: linear-gradient(rgba(11,11,20,0.8), rgba(11,11,20,0.8)),
+                      linear-gradient(135deg, rgba(34,211,238,0.3), rgba(212,160,23,0.3), rgba(34,211,238,0.3));
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+  }
+
+  .scanline::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(34, 211, 238, 0.015) 2px,
+      rgba(34, 211, 238, 0.015) 4px
+    );
+    pointer-events: none;
+  }
+}
+
+/* Particle background */
+.particles {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.particles::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 200%;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, rgba(34,211,238,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 30% 40%, rgba(212,160,23,0.2) 0%, transparent 100%),
+    radial-gradient(1px 1px at 50% 10%, rgba(34,211,238,0.25) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 60%, rgba(212,160,23,0.15) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 30%, rgba(34,211,238,0.2) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 15% 70%, rgba(212,160,23,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 45% 80%, rgba(34,211,238,0.15) 0%, transparent 100%),
+    radial-gradient(1px 1px at 65% 90%, rgba(212,160,23,0.2) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 85% 50%, rgba(34,211,238,0.25) 0%, transparent 100%),
+    radial-gradient(1px 1px at 25% 55%, rgba(212,160,23,0.18) 0%, transparent 100%);
+  animation: dataStream 30s linear infinite;
+}
+
+/* Hex grid overlay */
+.hex-grid {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(34,211,238,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34,211,238,0.02) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Loading pulse */
+@keyframes loadPulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.5); opacity: 0; }
+}
+
+.loading-dot {
+  animation: loadPulse 1.5s ease-in-out infinite;
+}
+.loading-dot:nth-child(2) { animation-delay: 0.2s; }
+.loading-dot:nth-child(3) { animation-delay: 0.4s; }
